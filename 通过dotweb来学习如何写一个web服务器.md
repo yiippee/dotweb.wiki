@@ -38,8 +38,14 @@
 
 // Middleware middleware interface 中间件接口类型定义
 
-type Middleware interface {
-	Handle(ctx *HttpContext) error
-	SetNext(m Middleware)
-	Next(ctx *HttpContext) error
-}
+        type Middleware interface {
+	    Handle(ctx *HttpContext) error
+	    SetNext(m Middleware)
+	    Next(ctx *HttpContext) error
+        }
+
+        func InitRoute(server *dotweb.HttpServer) {
+	     server.Router().GET("/", Index).Use(NewCustomJwt(server.DotApp)) // 可以指明在哪个路由里面指定Use具体的中间件
+	     server.Router().GET("/Login", Login).Use(NewCustomJwt(server.DotApp))
+	     server.Router().GET("/Logout", Logout)
+        }
