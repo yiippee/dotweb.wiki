@@ -1,6 +1,7 @@
 1，第一步：
 很多东西了解了它的数据结构，则相应的处理流畅自然就清楚了。
 一个webserver的基本数据结构如下，参考dotweb：
+
 	DotWeb struct {
 		HttpServer       *HttpServer  // 关联着具体的http服务
 		cache            cache.Cache  // 缓存
@@ -36,6 +37,7 @@
 	}
 
 // Middleware middleware interface 中间件接口类型定义
+
 type Middleware interface {
 	Handle(ctx *HttpContext) error
 	SetNext(m Middleware)
